@@ -1,0 +1,22 @@
+{
+  "name": "GBY-Word Cloud",
+  "identifier": "local.gby.sketch.cloud",
+  "version": "0.1.6",
+  "description": "从词条与权重自动排出透明底词云，每个词都能直接编辑。",
+  "author": "GBY",
+  "icon": "icon.png",
+  "commands": [
+    {
+      "name": "词云侧栏",
+      "identifier": "cloud.open",
+      "script": "main.js",
+      "handler": "onRun"
+    }
+  ],
+  "menu": {
+    "title": "GBY-Word Cloud",
+    "items": [
+      "cloud.open"
+    ]
+  }
+}

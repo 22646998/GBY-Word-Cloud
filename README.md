@@ -1,0 +1,35 @@
+# GBY-Word Cloud · 可编辑词云
+
+按权重安排字号，每个词都能单独编辑。
+
+**[下载 GBY-Word Cloud v0.1.6（ZIP）](https://github.com/22646998/GBY-Word-Cloud/raw/refs/heads/main/GBY-Word-Cloud-0.1.6.zip)**　·　适用于 macOS 上的 Sketch
+
+![GBY-Word Cloud v0.1.6 的可编辑词云面板与示例](preview.png)
+
+**支持二次编辑。** 每个词都是独立文字图层，可以双击改字，也可以单独调整字体、颜色和位置。选中整组后，可回到面板修改词条和权重，再重新排版。
+
+## 安装
+
+1. 下载上方的 ZIP 文件并解压。
+2. 双击 `GBY-Word Cloud.sketchplugin`，在 Sketch 中确认安装。
+3. 打开 Sketch 的「插件」菜单，选择「GBY-Word Cloud」中的「词云侧栏」。
+
+## 使用
+
+1. 输入词条与权重，或批量粘贴数据。
+2. 设置字体、间距和配色，点击「换一版」比较排版效果。
+3. 生成后，词条仍是可编辑的文字图层。更新词云会重新排版。
+
+## 从源码构建
+
+插件源码可二次编辑。修改后可自行重新打包。
+
+[main.js](main.js) 负责与 Sketch 通信，[panel.html](panel.html) 是插件界面，[manifest.json](manifest.json) 定义菜单和命令。
+
+下载完整仓库后，在仓库目录下运行以下命令。构建脚本只使用 Python 3 标准库。
+
+```sh
+python3 build.py
+```
+
+生成的安装包位于 `dist/GBY-Word-Cloud-0.1.6.zip`。
