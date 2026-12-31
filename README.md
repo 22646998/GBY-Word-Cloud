@@ -2,7 +2,7 @@
 
 按权重安排字号，每个词都能单独编辑。
 
-**[下载 GBY-Word Cloud v0.1.6（ZIP）](https://github.com/22646998/GBY-Word-Cloud/raw/refs/heads/main/GBY-Word-Cloud-0.1.6.zip)**　·　适用于 macOS 上的 Sketch
+**[下载 GBY-Word Cloud v0.1.6（ZIP）](https://github.com/22646998/GBY-Word-Cloud/releases/download/v0.1.6/GBY-Word-Cloud-0.1.6.zip)**　·　适用于 macOS 上的 Sketch
 
 ![GBY-Word Cloud v0.1.6 的可编辑词云面板与示例](preview.png)
 
