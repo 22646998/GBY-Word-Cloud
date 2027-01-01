@@ -2,9 +2,9 @@
 
 按权重安排字号，每个词都能单独编辑。
 
-**[下载 GBY-Word Cloud v0.1.6（ZIP）](https://github.com/22646998/GBY-Word-Cloud/releases/download/v0.1.6/GBY-Word-Cloud-0.1.6.zip)**　·　适用于 macOS 上的 Sketch
+**[下载 GBY-Word Cloud v0.1.7（ZIP）](https://github.com/22646998/GBY-Word-Cloud/releases/download/v0.1.7/GBY-Word-Cloud-0.1.7.zip)**　·　适用于 macOS 上的 Sketch
 
-![GBY-Word Cloud v0.1.6 的可编辑词云面板与示例](preview.png)
+![GBY-Word Cloud v0.1.7 · 可编辑词云面板与示例](preview.png)
 
 **支持二次编辑。** 每个词都是独立文字图层，可以双击改字，也可以单独调整字体、颜色和位置。选中整组后，可回到面板修改词条和权重，再重新排版。
 
@@ -13,6 +13,10 @@
 1. 下载上方的 ZIP 文件并解压。
 2. 双击 `GBY-Word Cloud.sketchplugin`，在 Sketch 中确认安装。
 3. 打开 Sketch 的「插件」菜单，选择「GBY-Word Cloud」中的「词云侧栏」。
+
+## 版本更新
+
+从 v0.1.7 起，Sketch 会根据[版本信息](appcast.json)检查更新，并在有新版时提示安装。使用早期版本的用户，请先手动安装一次本页的 ZIP。
 
 ## 使用
 
@@ -32,4 +36,6 @@
 python3 build.py
 ```
 
-生成的安装包位于 `dist/GBY-Word-Cloud-0.1.6.zip`。
+生成的安装包位于 `dist/GBY-Word-Cloud-0.1.7.zip`。
+
+构建时还会生成 dist/appcast.json。发布新版时，先将 ZIP 上传到对应的 GitHub Release，再用构建生成的 JSON 更新仓库根目录的 appcast.json。如果在自己的仓库发布，请同时修改 manifest.json 中的 homepage 和 appcast 地址。

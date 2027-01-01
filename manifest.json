@@ -1,7 +1,7 @@
 {
   "name": "GBY-Word Cloud",
   "identifier": "local.gby.sketch.cloud",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "description": "从词条与权重自动排出透明底词云，每个词都能直接编辑。",
   "author": "GBY",
   "icon": "icon.png",
@@ -18,5 +18,7 @@
     "items": [
       "cloud.open"
     ]
-  }
+  },
+  "appcast": "https://raw.githubusercontent.com/22646998/GBY-Word-Cloud/main/appcast.json",
+  "homepage": "https://github.com/22646998/GBY-Word-Cloud"
 }

@@ -22,6 +22,16 @@ def build():
         for source, target in FILES.items():
             data = (ROOT / source).read_bytes()
             archive.writestr(f"{name}.sketchplugin/Contents/{target}", data)
+    version = manifest["version"]
+    appcast = {
+        "itemName": name,
+        "versionID": version,
+        "downloadURL": f"{manifest['homepage']}/releases/download/v{version}/{filename}",
+        "downloadFileSize": output.stat().st_size,
+    }
+    output.with_name("appcast.json").write_text(
+        json.dumps(appcast, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
     print(output)
 
 
