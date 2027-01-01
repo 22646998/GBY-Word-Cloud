@@ -327,7 +327,7 @@ function gbyReadWidth(dict){
  }
  gbyPreferredWidth=gbyClampWidth(n);
 }
-var gbySessions=["local.iconshelf.sketch.shelf2", "local.gby.sketch.projection25d.shelf", "local.gby.sketch.chart.shelf", "local.gby.sketch.splitshape.shelf", "local.gby.sketch.rename.shelf", "local.gby.sketch.line.shelf", "local.gby.sketch.cloud.shelf", "local.gby.sketch.bar.shelf", "local.gby.sketch.heat.shelf"];
+var gbySessions=["local.iconshelf.sketch.shelf2", "local.gby.sketch.projection25d.shelf", "local.gby.sketch.chart.shelf", "local.gby.sketch.splitshape.shelf", "local.gby.sketch.rename.shelf", "local.gby.sketch.line.shelf", "local.gby.sketch.cloud.shelf", "local.gby.sketch.bar.shelf", "local.gby.sketch.heat.shelf", "local.gby.sketch.thiings.shelf", "local.gby.sketch.chinalogo.shelf", "local.gby.sketch.jelly.shelf"];
 function notifyPanels(dict){
   gbySessions.concat(railKey).forEach(function(key){
     if(key===sessionKey)return;
@@ -370,35 +370,49 @@ function activeHost(){
   }
   return visible;
 }
-function shelfFrame(root,mini){
-  var b=root.bounds(),edge=b.origin.x+b.size.width,canvasLeft=b.origin.x;
+// The same split can report [sidebar, canvas, inspector] or
+// [sidebar, inspector, canvas]. Never infer geometry from subview indices.
+function gbyCanvas(root){
+  var bounds=root.bounds(),left=Number(bounds.origin.x),right=left+Number(bounds.size.width);
+  function box(view){
+    var f=view.convertRect_toView(view.bounds(),root);
+    var x=Number(f.origin.x),width=Number(f.size.width);
+    if(width<15 || x+width<=left || x>=right)return null;
+    return {left:Math.max(left,x),right:Math.min(right,x+width)};
+  }
+  try{
+    var host=root.window(),doc=host.windowController().document();
+    var view=doc&&doc.contentDrawView();
+    if(view&&view.window()&&view.window().isEqual(host)&&!view.isHidden()){
+      var canvas=box(view);
+      if(canvas)return canvas;
+    }
+  }catch(ignore){}
+  // A document may still be attaching its drawing view during tab switches.
   var subs=root.subviews();
-  var found=false;
   for(var i=0;i<subs.count();i++){
     var split=subs.objectAtIndex(i);
     if(!split.isKindOfClass(NSSplitView.class())||!split.isVertical()||split.isHidden())continue;
-    var panes=split.subviews();
-    if(panes.count()>=3){
-      var center=panes.objectAtIndex(1);
-      if(!center.isHidden()&&!split.isSubviewCollapsed(center)){
-        var canvasBox=center.convertRect_toView(center.bounds(),root);
-        if(canvasBox.size.width>0)canvasLeft=canvasBox.origin.x
-      }
+    var items=split.subviews(),visible=[];
+    for(var j=0;j<items.count();j++){
+      var item=items.objectAtIndex(j);
+      if(item.isHidden()||split.isSubviewCollapsed(item))continue;
+      var rect=box(item);
+      if(rect)visible.push(rect);
     }
-    for(var j=panes.count()-1;j>=0;j--){
-      var pane=panes.objectAtIndex(j);
-      if(pane.isHidden()||split.isSubviewCollapsed(pane))continue;
-      var box=pane.convertRect_toView(pane.bounds(),root);
-      if(box.size.width<15)continue;
-      if(j>=2 || (j>0 && box.size.width<Math.min(485,b.size.width*.43))){
-        edge=box.origin.x-1;
-      }
-      found=true;
-      break;
+    visible.sort(function(a,b){return a.left-b.left});
+    if(visible.length===3)return visible[1];
+    if(visible.length===2){
+      var first=visible[0],last=visible[1];
+      return first.right-first.left>last.right-last.left?first:last;
     }
-    break;
+    if(visible.length===1)return visible[0];
   }
-  if(!found)edge-=Math.min(262,b.size.width*.29);
+  return {left:left,right:right-Math.min(262,(right-left)*.29)};
+}
+
+function shelfFrame(root,mini){
+  var b=root.bounds(),canvas=gbyCanvas(root),edge=canvas.right,canvasLeft=canvas.left;
   var top=50,dock=NSThread.mainThread().threadDictionary(),rail=dock.objectForKey(railKey);
   var mounted=gbySessions.filter(function(k){return !!dock.objectForKey(k)});
   var room=Math.floor(edge-canvasLeft)-((rail||mounted.length>1)?44:0);
@@ -441,6 +455,13 @@ function backdropHost(root,rect){
     pane=base;
   }
   return null;
+}
+// Ask the owning view to release its timers, native handles and layout slot.
+// A second close, or closing a folded panel, must never toggle another tool.
+function onClose(context){
+  var view=NSThread.mainThread().threadDictionary().objectForKey(sessionKey);
+  if(!view)return;
+  view.evaluateJavaScript_completionHandler("window.webkit.messageHandlers.cloudView.postMessage(JSON.stringify({op:'close'}))",null);
 }
 function onRun(context){
   var dict=NSThread.mainThread().threadDictionary(),old=dict.objectForKey(sessionKey);
