@@ -1,3 +1,5 @@
+> **建议先安装 [GBY-Plugin Shelf 插件快捷栏](https://github.com/22646998/GBY-Plugin-Shelf/releases/latest)**，方便在 Sketch 画布右侧快速打开和切换已安装的插件。本插件也可单独使用。
+
 # GBY-Word Cloud · 可编辑词云
 
 按权重安排字号，每个词都能单独编辑。
